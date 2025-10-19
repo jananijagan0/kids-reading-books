@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Readeo | About</title>
+<style>
+/* ====== RESET ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* ====== NAVBAR ====== */
+nav {
+  background-color: #001f54;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  color: white;
+}
+
+nav .logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+nav .logo img {
+  width: 40px;
+  margin-right: 10px;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+nav ul li a:hover {
+  text-decoration: underline;
+}
+
+nav .login-btn {
+  background: #ff6a00;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+nav .login-btn:hover {
+  background: #e65a00;
+}
+
+/* ====== HERO / STORY SECTION ====== */
+.story-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px 80px;
+  gap: 40px;
+}
+
+.story-section .text {
+  flex: 1;
+}
+
+.story-section h2 {
+  color: #003366;
+  margin-bottom: 15px;
+}
+
+.story-section p {
+  line-height: 1.6;
+  color: #333;
+}
+
+.story-section .video {
+  flex: 1;
+}
+
+.story-section .video img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* ====== BOOKS SECTION ====== */
+.books-section {
+  background: #c8e6f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 80px;
+  gap: 40px;
+}
+
+.books-section img {
+  width: 45%;
+  border-radius: 10px;
+}
+
+.books-section .content {
+  flex: 1;
+}
+
+.books-section h3 {
+  color: #003366;
+  margin-bottom: 10px;
+}
+
+.books-section p {
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ====== STORYTIME SECTION ====== */
+.storytime-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px 80px;
+  gap: 40px;
+}
+
+.storytime-section .text {
+  flex: 1;
+}
+
+.storytime-section h3 {
+  color: #003366;
+  margin-bottom: 10px;
+}
+
+.storytime-section p {
+  color: #333;
+  line-height: 1.6;
+}
+
+.storytime-section img {
+  width: 45%;
+  border-radius: 10px;
+}
+
+/* ====== FOOTER ====== */
+footer {
+  background-color: #001f54;
+  color: white;
+  padding: 40px 80px;
+}
+
+footer .footer-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+footer .footer-column h4 {
+  margin-bottom: 10px;
+}
+
+footer .footer-column ul {
+  list-style: none;
+}
+
+footer .footer-column ul li {
+  margin: 5px 0;
+}
+
+footer .footer-column ul li a {
+  color: white;
+  text-decoration: none;
+}
+
+footer .footer-column ul li a:hover {
+  text-decoration: underline;
+}
+
+footer .social-icons a {
+  color: white;
+  margin-right: 15px;
+  font-size: 1.5em;
+  text-decoration: none;
+}
+
+footer .bottom {
+  border-top: 1px solid #335;
+  text-align: center;
+  padding-top: 10px;
+  font-size: 0.9em;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 900px) {
+  nav {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .story-section, .books-section, .storytime-section {
+    flex-direction: column;
+    padding: 40px 20px;
+  }
+
+  .books-section img, .storytime-section img {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ====== NAVIGATION ====== -->
+<nav>
+  <div class="logo">
+    <img src="https://cdn-icons-png.flaticon.com/512/1041/1041916.png" alt="Logo">
+    <span>Readeo</span>
+  </div>
+  <ul>
+    <li><a href="#">HOME</a></li>
+    <li><a href="#">SCHOOLS</a></li>
+    <li><a href="#">LIBRARY</a></li>
+    <li><a href="#">PRICING</a></li>
+    <li><a href="#">ABOUT</a></li>
+  </ul>
+  <button class="login-btn">LOGIN</button>
+</nav>
+
+<!-- ====== STORY SECTION ====== -->
+<section class="story-section">
+  <div class="text">
+    <h2>This is how our story begins</h2>
+    <p>In 2010, Readeo founder Coby Neuenschwander and his family moved 1,500 miles away—and quickly realized video calls alone weren’t enough to keep his son and son’s grandparents connected.</p><br>
+    <p>To bridge the distance, Coby turned to the power of stories. Combining beautifully digitized books with video chat technology, Readeo launched later that year, and BookChat™ was patented in 2012. Since then, Readeo has been committed to fostering the joy of reading between loved ones—near and far.</p>
+  </div>
+  <div class="video">
+    <img src="1 (4).jpg" alt="Family video call">
+  </div>
+</section>
+
+<!-- ====== BOOKS SECTION ====== -->
+<section class="books-section">
+  <img src="1 (7).jpg" alt="Books">
+  <div class="content">
+    <h3>Thousands of books for the whole family</h3>
+    <p>BookChat gives families a way to spend quality time together, even when they’re apart. We are passionate about growing our library with high-quality books that educate, entertain, and encourage little ones to let their imaginations run wild.</p>
+  </div>
+</section>
+
+<!-- ====== STORYTIME SECTION ====== -->
+<section class="storytime-section">
+  <div class="text">
+    <h3>Turn screen time into storytime</h3>
+    <p>BookChat lets either side of the video call flip through the pages of a picture book easily. This interactive experience captures kids’ attention longer—which makes it no surprise that 90% of Readeo users prefer BookChat over other video chat services to connect with their loved ones.</p>
+  </div>
+  <img src="1 (10).jpg" alt="Storytime">
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-column">
+      <h4>Kids Reading</h4>
+      <ul>
+        <li><a href="#">About us</a></li>
+        <li><a href="#">Library</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Support & FAQ</a></li>
+        <li><a href="#">Terms of service</a></li>
+        <li><a href="#">Privacy</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Social Media</h4>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook"></i>📘</a>
+        <a href="#"><i class="fab fa-instagram"></i>📷</a>
+        <a href="#"><i class="fab fa-twitter"></i>🐦</a>
+        <a href="#"><i class="fab fa-youtube"></i>▶️</a>
+      </div>
+    </div>
+  </div>
+  <div class="bottom">
+    <p>© 2025 Readeo. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+// Smooth scroll effect for navigation links
+document.querySelectorAll('nav ul li a').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    alert("Navigation links can be connected to sections here.");
+  });
+});
+</script>
+
+</body>
+</html>

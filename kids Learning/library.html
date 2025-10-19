@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to our Library</title>
+    <link rel="stylesheet" href="styles.css"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<style>
+
+
+    * Basic Reset and Variables */
+:root {
+    --dark-blue: #002b5c;
+    --orange: #f58426;
+    --light-gray: #f2f2f2;
+    --text-color: #333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: white;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* === 1. Header and Navigation === */
+.navbar {
+    background-color: var(--dark-blue);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%;
+    height: 60px;
+}
+
+.logo img {
+    height: 40px; /* Adjust as necessary */
+    filter: invert(1); /* Example to make a white logo visible on dark blue */
+}
+
+.main-nav ul {
+    display: flex;
+}
+
+.main-nav ul li a {
+    padding: 0 20px;
+    font-size: 0.9em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.main-nav ul li a:hover {
+    color: var(--orange);
+}
+
+.btn-login {
+    background-color: var(--orange);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+/* === 2. Hero/Welcome Section === */
+.hero {
+    text-align: center;
+    padding: 60px 20px 40px;
+    background-color: white;
+}
+
+.hero h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: var(--dark-blue);
+    font-weight: 500;
+}
+
+.hero p {
+    font-size: 1.1em;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.btn-primary {
+    background-color: var(--orange);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1em;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #e07218;
+}
+
+/* === 3. Book Grid Section === */
+.book-grid-container {
+    background-color: var(--light-gray);
+    padding: 20px 5% 50px;
+    text-align: center;
+}
+
+.age-filter {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-right: 15px; /* Alignment with the grid */
+}
+
+.age-filter label {
+    font-weight: bold;
+    margin-right: 10px;
+    color: var(--dark-blue);
+}
+
+.age-filter select {
+    padding: 5px 15px 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    appearance: none; /* Remove default select styling */
+    background: white url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M287%20173.5c-4%204-10.4%204-14.4%200L146.2%2057.2%2019.8%20173.5c-4%204-10.4%204-14.4%200s-4-10.4%200-14.4L146.2%2028.4l137.4%20130.7c4%204%204%2010.4%200%2014.4z%22%2F%3E%3C%2Fsvg%3E') no-repeat right 10px center;
+    background-size: 10px;
+    font-weight: bold;
+    color: var(--orange);
+    text-align: right;
+    width: 80px;
+    cursor: pointer;
+}
+
+/* CSS Grid for the Books (5 columns) */
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 equal columns */
+    gap: 20px;
+    max-width: 1200px; /* Limit grid width */
+    margin: 0 auto;
+}
+
+.book-item {
+    aspect-ratio: 1/1.2; /* Approximate book aspect ratio */
+    overflow: hidden;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.book-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+}
+
+.book-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    gap: 80px;
+}
+
+.btn-secondary {
+    background-color: white;
+    color: var(--dark-blue);
+    border: 1px solid #ccc;
+    padding: 10px 50px;
+    font-size: 1em;
+    font-weight: bold;
+    border-radius: 5px;
+    margin-top: 40px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: #e8e8e8;
+}
+
+/* === 4. Footer === */
+.site-footer {
+    background-color: var(--dark-blue);
+    color: white;
+    padding: 40px 5%; 
+    font-size: 0.9em;
+}
+
+.footer-columns {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 20px;
+}
+
+.footer-col h4 {
+    margin-bottom: 15px;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.footer-col ul li {
+    margin-bottom: 8px;
+}
+
+.footer-col a:hover {
+    color: var(--orange);
+}
+
+.social-icons a {
+    margin-right: 15px;
+    font-size: 1.2em;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--orange);
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 10px;
+}
+
+.copyright a {
+    margin: 0 5px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.copyright a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* Media Query for responsiveness */
+@media (max-width: 1024px) {
+    .book-grid {
+        grid-template-columns: repeat(4, 1fr); /* 4 columns on tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        height: auto;
+        padding-bottom: 5px;
+    }
+    .main-nav ul {
+        margin-top: 5px;
+        justify-content: center;
+    }
+    .main-nav ul li a {
+        padding: 0 10px;
+    }
+    .book-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 columns on smaller tablets */
+    }
+    .footer-columns {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+</style>
+    <header class="navbar">
+        <div class="logo">
+            <img src="placeholder-logo.png" alt="Library Logo"> </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#">HOME</a></li>
+                <li><a href="#">SCHOOLS</a></li>
+                <li><a href="#">LIBRARY</a></li>
+                <li><a href="#">PRICING</a></li>
+                <li><a href="#">ABOUT</a></li>
+            </ul>
+        </nav>
+        <div class="auth-button">
+            <a href="#" class="btn-login">LOGIN</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Welcome to our library</h1>
+        <p>Explore 1000+ award-winning titles from publishers like Simon & Schuster, Candlewick Press, ABRAMS, and more.</p>
+        <button class="btn-primary" id="start-chat-btn">START BOOK CHAT</button>
+    </section>
+
+    <main class="book-grid-container">
+        <div class="age-filter">
+            <label for="age-select">AGE</label>
+            <select id="age-select">
+                <option value="all">All</option>
+                <option value="5-7">5-7</option>
+                <option value="8-10">8-10</option>
+            </select>
+        </div>
+
+        <div class="book-grid">
+            <div class="book-item">
+                <img src="1.jpg" alt="">
+                
+            </div>
+            <div class="book-item">
+                <img src="1 (3).jpg" alt="Kevin and Katie">
+            </div>
+            <div class="book-item">
+                <img src="1 (4).jpg" alt="Dinosaurs Feathered">
+            </div>
+        <div class="book-item">
+                <img src="1 (5).jpg" alt="I like the Rain">
+            </div>
+            <div class="book-item">
+                <img src="1 (6).jpg" alt="Kevin and Katie">
+            </div>
+            <div class="book-item">
+                <img src="1 (7).jpg" alt="Dinosaurs Feathered">
+            </div>
+
+         <div class="book-item">
+                <img src="1 (8).jpg" alt="I like the Rain">
+            </div>
+            <div class="book-item">
+                <img src="1 (9).jpg" alt="Kevin and Katie">
+            </div>
+            <div class="book-item">
+                <img src="1 (10).jpg" alt="Dinosaurs Feathered">
+            </div>
+
+         <div class="book-item">
+                <img src="1 (11).jpg" alt="I like the Rain">
+            </div>
+            <div class="book-item">
+                <img src="1 (12).jpg" alt="Kevin and Katie">
+            </div>
+            <div class="book-item">
+                <img src="1 (14).jpg" alt="Dinosaurs Feathered">
+            </div>
+
+         <div class="book-item">
+                <img src="1 (15).jpg" alt="I like the Rain">
+            </div>
+            <div class="book-item">
+                <img src="1 (16).jpg" alt="Kevin and Katie">
+            </div>
+            <div class="book-item">
+                <img src="1 (12).jpg" alt="Dinosaurs Feathered">
+            </div>
+
+         <div class="book-item">
+                <img src="1 (7).jpg" alt="I like the Rain">
+            </div>
+        </div>
+        <button class="btn-secondary" id="load-more-btn">LOAD MORE</button>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-columns">
+            <div class="footer-col">
+                <h4>Kids Reading</h4>
+                <ul>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Library</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Help</h4>
+                <ul>
+                    <li><a href="#">Support & FAQ</a></li>
+                    <li><a href="#">Terms of service</a></li>
+                    <li><a href="#">Privacy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col social-media">
+                <h4>Social Media</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>Copyright · <a href="#">Terms of service</a> · <a href="#">Privacy</a> · <a href="#">Blog</a> · <a href="#">Patent/Patent</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script> </body>
+</html>

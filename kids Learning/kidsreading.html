@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Reader Program</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<style>
+/* General Reset and Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    color: #fff;
+    background-color: #030d32; /* Deep blue background */
+    line-height: 1.6;
+}
+
+a {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* --- Navigation/Header --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: #030d32;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+}
+
+.navbar ul li {
+    margin-left: 25px;
+}
+
+.navbar a:not(.btn-login) {
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.btn-login {
+    background-color: #ff8c00; /* Orange color for login button */
+    padding: 8px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    display: flex;
+    align-items: center;
+    padding: 80px 5%;
+    background-color: #030d32;
+    gap: 50px;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 500px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    margin-bottom: 15px;
+}
+
+.free-text {
+    font-weight: bold;
+    color: #ff8c00; /* Orange text */
+    margin-bottom: 30px;
+}
+
+.btn-primary, .btn-secondary {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s;
+}
+
+.btn-primary {
+    background-color: #ff8c00;
+    color: #030d32;
+}
+
+.hero-video {
+    flex: 1;
+    position: relative;
+    max-width: 600px;
+}
+
+.hero-video img {
+    /* To simulate the video frame/border */
+    border: 5px solid #fff;
+    border-radius: 10px;
+    display: block;
+}
+
+/* --- Usage Section (Cards) --- */
+.usage-section {
+    text-align: center;
+    padding: 60px 5%;
+}
+
+.usage-section h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+}
+
+.usage-cards-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.usage-card {
+    background-color: #0d1e55; /* Slightly lighter blue for cards */
+    padding: 30px;
+    border-radius: 10px;
+    flex: 1;
+    text-align: center;
+    min-width: 250px;
+}
+
+.card-icon-placeholder {
+    /* Placeholder for the rounded avatars */
+    width: 80px;
+    height: 80px;
+    background-color: #ff8c00; 
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    border: 3px solid #fff;
+}
+
+.usage-card h3 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.usage-card p {
+    margin-bottom: 20px;
+    min-height: 40px; /* Ensures consistent card height */
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 2px solid #ff8c00;
+    color: #ff8c00;
+}
+
+/* --- Getting Started Section (Steps) --- */
+.getting-started-section {
+    text-align: center;
+    padding: 60px 5%;
+}
+
+.getting-started-section h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+}
+
+.steps-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: flex-start; /* Align steps to the top */
+}
+
+.step-card {
+    flex: 1;
+    text-align: center;
+    min-width: 250px;
+}
+
+.step-header {
+    background-color: #ff8c00;
+    color: #fff;
+    padding: 5px 15px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.step-card img {
+    /* Placeholder size for step illustrations */
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.step-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.step-card p {
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: #0d1e55;
+    padding: 40px 5% 15px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: flex-start;
+    gap: 60px;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-links-group h4 {
+    color: #ff8c00;
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+.footer-links-group ul {
+    list-style: none;
+}
+
+.footer-links-group ul li {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.footer-social {
+    margin-left: auto; /* Push social media to the right */
+    text-align: right;
+}
+
+.footer-social h4 {
+    margin-bottom: 15px;
+}
+
+.social-icons a {
+    color: #fff;
+    font-size: 1.5rem;
+    margin-left: 15px;
+    transition: color 0.3s;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.8rem;
+    color: #aaa;
+    gap: 15px;
+}
+
+.footer-bottom a {
+    color: #aaa;
+}
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 992px) {
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content, .hero-video {
+        max-width: 100%;
+    }
+
+    .usage-cards-container, .steps-container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .usage-card, .step-card {
+        flex-basis: 45%; /* Two cards per row */
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        padding-bottom: 10px;
+    }
+
+    .navbar nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .navbar ul li {
+        margin: 5px 10px;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .usage-card, .step-card {
+        flex-basis: 100%; /* Single column layout */
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .footer-social {
+        margin-left: 0;
+        text-align: center;
+    }
+
+    .footer-bottom {
+        flex-wrap: wrap;
+    }
+}
+
+</style>
+    <header class="navbar">
+        <div class="logo"></div>
+        <nav>
+            <ul>
+                <li><a href="#">HOME</a></li>
+                <li><a href="#">SCHOOLS</a></li>
+                <li><a href="library.html">LIBRARY</a></li>
+                <li><a href="pricing.html">PRICING</a></li>
+                <li><a href="About.html">ABOUT</a></li>
+                <li><a href="login.html" class="btn-login">LOGIN</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Introducing the Guest Reader Program</h1>
+            <p>Our program connects classrooms worldwide with excited interactive, digitized books to help volunteers read to their child's class anytime, from anywhere.</p>
+            <p class="free-text">FREE for Teachers & Volunteers</p>
+            <a href="#" class="btn-primary">LEARN MORE</a>
+        </div>
+        <div class="hero-video">
+            <img src="1 (2) - Copy.jpg" alt="Video preview of the program" style="max-width: 100%; height: auto;">
+            <div class="video-overlay">
+                 <p>Video ready to hear a special story...</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="usage-section">
+        <h2>How will you use the program?</h2>
+        <div class="usage-cards-container">
+            <div class="usage-card">
+                <div class="card-icon-placeholder"></div> <h3>I'm a parent/guardian</h3>
+                <p>I intend to share the program with my child's class</p>
+                <a href="#" class="btn-secondary">SHARE DETAILS</a>
+            </div>
+            <div class="usage-card">
+                <div class="card-icon-placeholder"></div> <h3>I'm a teacher</h3>
+                <p>I intend to use this program in my classroom</p>
+                <a href="#" class="btn-secondary">LEARN MORE</a>
+            </div>
+            <div class="usage-card">
+                <div class="card-icon-placeholder"></div> <h3>I'm an administrator</h3>
+                <p>I want more information on behalf of my school or district.</p>
+                <a href="#" class="btn-secondary">REACH OUT NOW</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="getting-started-section">
+        <h2>Getting started is easy as 1-2-read!</h2>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-header">STEP 1</div>
+                <img src="1 (12).jpg" alt="Setup account illustration">
+                <h3>Set up your FREE Account</h3>
+                <p>Sign up using the Teacher Code sent on the Guest Reader Program, or ask your school/district or your child's teacher.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-header">STEP 2</div>
+                <img src="1 (10).jpg" alt="Choose a timeslot illustration">
+                <h3>Choose a timeslot</h3>
+                <p>Book your virtual reading appointment. Choose a slot between your afternoon meetings, and time the book you'll read to finish just on time for bed.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-header">STEP 3</div>
+                <img src="1 (20).jpg" alt="Enjoy story time illustration">
+                <h3>Enjoy story time together!</h3>
+                <p>While most volunteers last about 10 minutes, you can read as much as needed until your reading time is over, and chat with the class.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links-group">
+                <h4>Kids Reading</h4>
+                <ul>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Library</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-group">
+                <h4>Help</h4>
+                <ul>
+                    <li><a href="#">Support & FAQ</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Social Media</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright</p>
+            <a href="#">Terms of service</a>
+            <a href="#">Privacy</a>
+            <a href="#">Blog</a>
+            <a href="#">Permissions</a>
+        </div>
+    </footer>
+
+    <script src="script.js">
+document.addEventListener'DOMContentLoaded', () => 
+    // Example: Add a click listener to the 'Learn More' button (Hero section)
+    constlearnMoreButton = document.querySelector('.btn-primary');
+
+    if (learnMoreButton) {
+        learnMoreButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            console.log('Learn More button clicked! Navigating to the next section.');
+            // Add smooth scrolling logic here if needed, e.g.:
+            // document.querySelector('.usage-section').scrollIntoView({ behavior: 'smooth' });
+        });
+    }
+
+
+    </script>
+</body>
+</html>
